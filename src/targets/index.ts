@@ -13,6 +13,7 @@ import { convertClaudeToPi } from "../converters/claude-to-pi"
 import { convertClaudeToCopilot } from "../converters/claude-to-copilot"
 import { convertClaudeToGemini } from "../converters/claude-to-gemini"
 import { convertClaudeToKiro } from "../converters/claude-to-kiro"
+import { convertClaudeToOpenClaw, type ClaudeToOpenClawOptions } from "../converters/claude-to-openclaw"
 import { writeOpenCodeBundle } from "./opencode"
 import { writeCodexBundle } from "./codex"
 import { writeDroidBundle } from "./droid"
@@ -20,6 +21,7 @@ import { writePiBundle } from "./pi"
 import { writeCopilotBundle } from "./copilot"
 import { writeGeminiBundle } from "./gemini"
 import { writeKiroBundle } from "./kiro"
+import { writeOpenClawBundle } from "./openclaw"
 
 export type TargetHandler<TBundle = unknown> = {
   name: string
@@ -70,5 +72,16 @@ export const targets: Record<string, TargetHandler> = {
     implemented: true,
     convert: convertClaudeToKiro as TargetHandler<KiroBundle>["convert"],
     write: writeKiroBundle as TargetHandler<KiroBundle>["write"],
+  },
+  openclaw: {
+    name: "openclaw",
+    implemented: true,
+    convert: (plugin: ClaudePlugin, options: ClaudeToOpenCodeOptions) => 
+      convertClaudeToOpenClaw(plugin, {
+        includeSkills: true,
+        includeCommands: false,
+        includeAgents: false,
+      }),
+    write: writeOpenClawBundle,
   },
 }
