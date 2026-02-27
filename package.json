@@ -14,7 +14,12 @@
     "convert": "bun run src/index.ts convert",
     "list": "bun run src/index.ts list",
     "cli:install": "bun run src/index.ts install",
-    "test": "bun test"
+    "test": "bun test",
+    "test:static": "bun run scripts/run-tests.ts static",
+    "test:syntax": "bun run scripts/run-tests.ts syntax",
+    "test:behavioral": "bun run scripts/run-tests.ts behavioral",
+    "test:evaluation": "bun run scripts/run-tests.ts evaluation",
+    "test:all": "bun run scripts/run-tests.ts all"
   },
   "dependencies": {
     "citty": "^0.1.6",
